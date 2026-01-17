@@ -1,0 +1,120 @@
+<div class="tontine-container">
+  <header>
+    <h1>Nattal ma fii</h1>
+    <p class="subtitle">Gestion de tontine mensuelle • 5 Personnes • 800 000 FCFA</p>
+  </header>
+
+  <main class="main-grid">
+    <!-- Section Participants -->
+    <section class="glass-card">
+      <div class="card-title">
+        <span>👥 Participants</span>
+        <span class="badge badge-primary">{{ participants.length }} / 5</span>
+      </div>
+
+      <div *ngIf="participants.length < 5" class="form-container">
+        <form (submit)="addParticipant()">
+          <div class="form-group" style="margin-right: 1rem;">
+            <label>Prénom</label>
+            <input type="text" [(ngModel)]="newParticipant.firstName" name="firstName" placeholder="Ex: Jean" required>
+          </div>
+          <div class="form-group" style="margin-right: 1rem;">
+            <label>Nom</label>
+            <input type="text" [(ngModel)]="newParticipant.lastName" name="lastName" placeholder="Ex: Dupont" required>
+          </div>
+          <button type="submit" class="btn btn-primary"
+            [disabled]="!newParticipant.firstName || !newParticipant.lastName">
+            Ajouter le participant
+          </button>
+        </form>
+      </div>
+
+      <ul class="list">
+        <li *ngFor="let p of participants" class="list-item">
+          <div class="participant-info">
+            <div class="avatar">{{ p.firstName[0] }}{{ p.lastName[0] }}</div>
+            <div class="name">{{ p.firstName }} {{ p.lastName }}</div>
+          </div>
+          <span *ngIf="isParticipantDrawn(p.id)" class="badge badge-success">Déjà tiré</span>
+          <span *ngIf="!isParticipantDrawn(p.id)" class="badge badge-primary">Éligible</span>
+        </li>
+      </ul>
+
+      <div *ngIf="participants.length === 0" style="text-align: center; color: var(--text-dim); margin-top: 1rem;">
+        Aucun participant pour le moment.
+      </div>
+
+      <!-- Bouton Mélanger - visible uniquement quand 5 participants et aucun tirage -->
+      <button *ngIf="canShuffle" (click)="shuffleParticipants()" class="btn btn-shuffle"
+        style="margin-top: 1.5rem; background: linear-gradient(135deg, #8b5cf6, #6366f1); width: 100%;">
+        🔀 Mélanger l'ordre des participants
+      </button>
+    </section>
+
+    <!-- Section Tirage -->
+    <section class="glass-card">
+      <div class="card-title">
+        <span>🎲 Tirage Mensuel</span>
+        <span class="badge badge-primary">Mois {{ draws.length + 1 }} / 5</span>
+      </div>
+
+      <div style="text-align: center; padding: 1rem;">
+        <p *ngIf="participants.length < 5" style="color: var(--text-dim);">
+          Enregistrez les 5 participants pour activer le tirage.
+        </p>
+
+        <div *ngIf="draws.length === 5" style="color: #4ade80; margin-bottom: 1rem;">
+          🎉 La tontine est terminée ! Tous les tirages ont été effectués.
+        </div>
+
+        <button *ngIf="canDraw" (click)="performDraw()" class="btn btn-primary btn-draw">
+          Lancer le tirage du mois {{ draws.length + 1 }}
+        </button>
+
+        <button (click)="reset()" class="btn"
+          style="background: rgba(255,255,255,0.05); margin-top: 2rem; color: var(--accent); font-size: 0.8rem;">
+          Réinitialiser tout
+        </button>
+      </div>
+
+      <div *ngIf="draws.length > 0" class="latest-winner"
+        style="margin-top: 2rem; text-align: center; padding: 1.5rem; background: rgba(99, 102, 241, 0.1); border-radius: 16px; border: 1px dashed var(--primary);">
+        <div style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 0.5rem;">Dernier gagnant :</div>
+        <div style="font-size: 1.5rem; font-weight: 800;">{{ draws[draws.length - 1].participantName }}</div>
+        <div class="amount" style="font-size: 1.2rem;">+ 800 000 FCFA</div>
+      </div>
+    </section>
+
+    <!-- Section Historique -->
+    <section class="glass-card history-card">
+      <div class="card-title">
+        <span>📜 Historique des Bénéficiaires</span>
+      </div>
+
+      <div class="table-container">
+        <table *ngIf="draws.length > 0">
+          <thead>
+            <tr>
+              <th>Mois</th>
+              <th>Bénéficiaire</th>
+              <th>Montant Reçu</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let d of draws" class="history-row">
+              <td><strong>Mois {{ d.month }}</strong></td>
+              <td>{{ d.participantName }}</td>
+              <td class="amount">800 000 FCFA</td>
+              <td style="color: var(--text-dim); font-size: 0.9rem;">{{ d.date | date:'dd/MM/yyyy HH:mm' }}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div *ngIf="draws.length === 0" style="text-align: center; color: var(--text-dim); padding: 2rem;">
+          Aucun tirage n'a encore été effectué.
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
