@@ -423,7 +423,7 @@ export class AppComponent implements OnInit {
   }
 
   get canDraw(): boolean {
-    return this.participants.length === 5 && this.draws.length < 5;
+    return this.participants.length === 6 && this.draws.length < 6;
   }
 
   get canShuffle(): boolean {

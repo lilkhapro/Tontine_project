@@ -5,9 +5,9 @@ import { Participant, Draw } from './models/tontine.model';
     providedIn: 'root'
 })
 export class TontineService {
-    private readonly MONTHLY_CONTRIBUTION = 200000;
-    private readonly TOTAL_PRIZE = 800000;
-    private readonly MAX_PARTICIPANTS = 5;
+    private readonly MONTHLY_CONTRIBUTION = 25000;
+    private readonly TOTAL_PRIZE = 1500000;
+    private readonly MAX_PARTICIPANTS = 6;
 
     private participants: Participant[] = [];
     private draws: Draw[] = [];
